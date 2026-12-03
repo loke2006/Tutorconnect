@@ -1,73 +1,58 @@
-# Welcome to your Lovable project
+# TutorConnect
 
-## Project info
+A web platform that connects teachers and students in one place. Students find verified tutors by subject, location, price and rating, then book sessions online or at home. Tutors sign up, get approved by an admin, and manage their own schedule.
 
-**URL**: https://lovable.dev/projects/1896576d-00de-4e77-9a4e-68fb6fe9c9c1
+## Features
+- **Three roles:** student, tutor and admin, each with its own dashboard
+- **Tutor types:** home tutors and online tutors, with separate sign-up flows
+- **Find tutors:** browse and filter tutors, with a map view of tutor locations
+- **Booking:** pick a tutor and schedule a session from the booking page
+- **Admin approval:** tutor profiles are reviewed and approved by an admin before they are listed
+- **Sign-up with OTP verification** and role-based access
+- **Chatbot** to help visitors get around the site
+- **Info pages:** how it works, pricing, terms, privacy and refund policy
 
-## How can I edit this code?
+## Tech stack
+- React 18, TypeScript, Vite
+- Tailwind CSS and shadcn/ui (Radix UI)
+- Supabase (database, auth and migrations in `supabase/`)
+- React Router, React Query, React Hook Form with Zod validation
+- Leaflet / React-Leaflet for maps
 
-There are several ways of editing your application.
+## Project structure
+```
+src/
+  components/   Navbar, TutorList, BookingPlanner, ChatBot, Map, Footer
+  pages/        Index, FindTutors, BecomeTutor, HowItWorks, Pricing, BookingPage
+  pages/auth/   Student, home tutor and online tutor sign-up, login, admin login
+  pages/dashboards/  Student, tutor and admin dashboards
+  contexts/     Auth context
+  integrations/supabase/  Supabase client and types
+supabase/       Config and SQL migrations
+```
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/1896576d-00de-4e77-9a4e-68fb6fe9c9c1) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run locally
+Requires Node.js 18+ and npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/loke2006/Tutorconnect.git
+cd Tutorconnect
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Create a `.env` file with your own Supabase project values:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+VITE_SUPABASE_PROJECT_ID=
+```
 
-**Use GitHub Codespaces**
+## Scripts
+- `npm run dev` start the dev server
+- `npm run build` production build
+- `npm run lint` run ESLint
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/1896576d-00de-4e77-9a4e-68fb6fe9c9c1) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Author
+Lokesh Nalla. [LinkedIn](https://www.linkedin.com/in/lokeshnalla/) | [GitHub](https://github.com/loke2006)
